@@ -1,0 +1,30 @@
+{
+  "name": "desafio_phx",
+  "version": "1.0.0",
+  "description": "API REST para registrar e acompanhar solicitações internas",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "tsx watch src/servidor.ts",
+    "test": "vitest run",
+    "conferir": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MartinBiehl/Desafio_PHX.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
