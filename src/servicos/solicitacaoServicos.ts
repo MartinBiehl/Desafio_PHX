@@ -1,4 +1,4 @@
-import { buscarTodas, buscarUma, inserir, atualizar } from "../dados/solicitacaoDados";
+import { buscarTodas, buscarUma, inserir, atualizar, excluir } from "../dados/solicitacaoDados";
 import type { NovaSolicitacao, Solicitacao} from "../dados/solicitacaoDados";
 
 export type DadosCriacao = Omit<NovaSolicitacao, "status" | "createdAt" | "updatedAt">;
@@ -45,4 +45,8 @@ export function alterar(id: number, dados: DadosAlteracao): Solicitacao | undefi
     atualizar(alterada);
 
     return alterada;
+}
+
+export function remover(id: number): boolean {
+    return excluir(id);
 }

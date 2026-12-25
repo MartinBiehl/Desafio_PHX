@@ -54,3 +54,12 @@ export function atualizar(solicitacao: Solicitacao): void {
 
     comando.run(solicitacao.title, solicitacao.description, solicitacao.requester, solicitacao.priority, solicitacao.status, solicitacao.updatedAt, solicitacao.id);
 }
+
+export function excluir(id: number): boolean{
+    const comando = db.prepare(`
+        DELETE FROM requests WHERE id = ?`);
+    
+        const resultado = comando.run(id);
+
+        return resultado.changes > 0;
+}

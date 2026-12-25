@@ -87,3 +87,10 @@ PATCH http://localhost:3000/requests/999
 Content-Type: application/json
 
 { "status": "open" }
+
+
+### Remove: deve responder 204
+DELETE http://localhost:3000/requests/4
+
+### Remove id que não existe: deve responder 404
+DELETE http://localhost:3000/requests/999

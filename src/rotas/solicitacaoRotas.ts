@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { criar, listar, buscarPorId, alterar } from "../servicos/solicitacaoServicos";
+import { criar, listar, buscarPorId, alterar, remover } from "../servicos/solicitacaoServicos";
 import { validarAlteracao, validarCriacao } from "../validacoes/solicitacaoValidacao";
 
 
@@ -61,3 +61,20 @@ solicitacaoRotas.patch("/:id", (req, res) => {
 
     res.json(solicitacao);
 })
+
+
+solicitacaoRotas.delete("/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const removida = remover(id);
+
+    if (!removida){
+    res.status(404).json({ erro: "Solicitação não encontrada" });
+    return;
+    
+    }
+
+    res.status(204).end();
+
+
+});
