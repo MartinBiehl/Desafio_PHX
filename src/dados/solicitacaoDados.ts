@@ -28,14 +28,46 @@ export function inserir(nova: NovaSolicitacao): number{
     return Number(resultado.lastInsertRowid);
 }
 
-export function buscarTodas(): Solicitacao[] {
+
+export type Filtros = {
+    status?: Status;
+    priority?: Prioridade;
+    search?: string;
+};
+
+
+
+export function buscarTodas(filtros: Filtros): Solicitacao[] {
+    const condicoes: string[] = [];
+    const valores: string[] = [];
+
+    if (filtros.status) {
+        condicoes.push("status = ?");
+        valores.push(filtros.status);
+    }
+
+    if (filtros.priority) {
+        condicoes.push("priority = ?");
+        valores.push(filtros.priority);
+    }
+
+    if (filtros.search) {
+    condicoes.push("(title LIKE ? OR description LIKE ? OR requester LIKE ?)");
+    const texto = `%${filtros.search}%`;
+    valores.push(texto, texto, texto);
+}
+
+    const where = condicoes.length > 0 ? `WHERE ${condicoes.join(" AND ")}` : "";
+
     const comando = db.prepare(`
         SELECT * FROM requests
-        order by
-        CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END,
+        ${where}
+        ORDER BY
+            CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END,
         createdAt`);
+    
 
-    return comando.all() as Solicitacao[];
+    return comando.all(...valores) as Solicitacao[];
 }
 
 export function buscarUma (id: number): Solicitacao | undefined{

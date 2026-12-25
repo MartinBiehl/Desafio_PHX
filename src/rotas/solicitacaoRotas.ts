@@ -1,7 +1,8 @@
 import { Router } from "express";
 
 import { criar, listar, buscarPorId, alterar, remover } from "../servicos/solicitacaoServicos";
-import { validarAlteracao, validarCriacao } from "../validacoes/solicitacaoValidacao";
+import { validarAlteracao, validarCriacao, validarFiltros } from "../validacoes/solicitacaoValidacao";
+import type { Filtros } from "../dados/solicitacaoDados";
 
 
 export const solicitacaoRotas = Router();
@@ -22,8 +23,15 @@ solicitacaoRotas.post("/", (req, res) => {
     res.status(201).json(solicitacao);
 });
 
-solicitacaoRotas.get("/", (_req, res) => {
-    const solicitacoes = listar();
+solicitacaoRotas.get("/", (req, res) => {
+    const erro = validarFiltros(req.query);
+
+    if(erro) {
+        res.status(400).json({erro});
+        return
+    }
+
+    const solicitacoes = listar(req.query as Filtros);
 
     res.json(solicitacoes);
 

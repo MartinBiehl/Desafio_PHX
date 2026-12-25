@@ -1,5 +1,5 @@
 import { buscarTodas, buscarUma, inserir, atualizar, excluir } from "../dados/solicitacaoDados";
-import type { NovaSolicitacao, Solicitacao} from "../dados/solicitacaoDados";
+import type { Filtros, NovaSolicitacao, Solicitacao } from "../dados/solicitacaoDados";
 
 export type DadosCriacao = Omit<NovaSolicitacao, "status" | "createdAt" | "updatedAt">;
 
@@ -19,8 +19,8 @@ export function criar(dados: DadosCriacao): Solicitacao{
 
 }
 
-export function listar(): Solicitacao[] {
-    return buscarTodas();
+export function listar(filtros: Filtros): Solicitacao[] {
+    return buscarTodas(filtros);
 }
 
 export function buscarPorId(id: number): Solicitacao | undefined{
@@ -50,3 +50,4 @@ export function alterar(id: number, dados: DadosAlteracao): Solicitacao | undefi
 export function remover(id: number): boolean {
     return excluir(id);
 }
+

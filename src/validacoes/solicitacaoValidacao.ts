@@ -67,3 +67,19 @@ export function validarAlteracao(dados : Record<string, unknown> | undefined): s
 
     return null
 }
+
+export function validarFiltros(filtros: Record<string, unknown>): string | null {
+    if (filtros.priority !== undefined && (typeof filtros.priority !== "string" || !PRIORIDADES.includes(filtros.priority))) {
+    return "O filtro de priority deve ser low, medium ou high";
+}
+
+    if (filtros.status !== undefined && (typeof filtros.status !== "string" || !STATUS.includes(filtros.status))) {
+    return "O campo status deve ser open, in_progress, ou completed";
+}
+
+    if (filtros.search !== undefined && typeof filtros.search !== "string") {
+        return "O filtro search deve ser um texto";
+    }
+
+    return null;
+}
