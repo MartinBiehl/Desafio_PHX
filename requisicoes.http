@@ -19,3 +19,71 @@ Content-Type: application/json
   "requester": "Ana",
   "priority": "medium"
 }
+
+### Lista todas: deve responder 200
+GET http://localhost:3000/requests
+
+###
+POST http://localhost:3000/requests
+Content-Type: application/json
+
+{
+  "title": "Ugabooga teste",
+  "description": "Teste",
+  "requester": "Ana",
+  "priority": "high"
+}
+
+### Busca uma: deve responder 200
+GET http://localhost:3000/requests/1
+
+### Id que não existe: deve responder 404
+GET http://localhost:3000/requests/999
+
+
+### 
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{ "status": "in_progress", 
+
+"title": "Testeeeee"}
+
+### Confere se gravou: deve responder 200, com status completed
+GET http://localhost:3000/requests/
+
+### Altera dois campos: deve responder 200
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{ "title": "Título alterado", "priority": "low" }
+
+### Prioridade inválida: deve responder 400
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{ "priority": "urgente" }
+
+### Status inválido: deve responder 400
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{ "status": "pronto" }
+
+### Campo que não pode ser alterado: deve responder 400
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{ "id": 9 }
+
+### Nenhum campo: deve responder 400
+PATCH http://localhost:3000/requests/1
+Content-Type: application/json
+
+{}
+
+### Altera id que não existe: deve responder 404
+PATCH http://localhost:3000/requests/999
+Content-Type: application/json
+
+{ "status": "open" }

@@ -27,3 +27,30 @@ export function inserir(nova: NovaSolicitacao): number{
 
     return Number(resultado.lastInsertRowid);
 }
+
+export function buscarTodas(): Solicitacao[] {
+    const comando = db.prepare(`
+        SELECT * FROM requests
+        order by
+        CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END,
+        createdAt`);
+
+    return comando.all() as Solicitacao[];
+}
+
+export function buscarUma (id: number): Solicitacao | undefined{
+    const comando = db.prepare(`
+        SELECT * FROM requests WHERE id = ?`)
+
+    return comando.get(id) as Solicitacao | undefined;
+}
+
+export function atualizar(solicitacao: Solicitacao): void {
+    const comando = db.prepare(`
+        UPDATE requests
+        SET title = ?, description = ?, requester = ?, priority = ?, status = ?, updatedAt = ?
+        WHERE id = ?
+    `);
+
+    comando.run(solicitacao.title, solicitacao.description, solicitacao.requester, solicitacao.priority, solicitacao.status, solicitacao.updatedAt, solicitacao.id);
+}

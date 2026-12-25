@@ -1,4 +1,4 @@
-import { inserir } from "../dados/solicitacaoDados";
+import { buscarTodas, buscarUma, inserir, atualizar } from "../dados/solicitacaoDados";
 import type { NovaSolicitacao, Solicitacao} from "../dados/solicitacaoDados";
 
 export type DadosCriacao = Omit<NovaSolicitacao, "status" | "createdAt" | "updatedAt">;
@@ -17,4 +17,32 @@ export function criar(dados: DadosCriacao): Solicitacao{
     
     return{ id, ...nova};
 
+}
+
+export function listar(): Solicitacao[] {
+    return buscarTodas();
+}
+
+export function buscarPorId(id: number): Solicitacao | undefined{
+    return buscarUma(id);
+}
+
+export type DadosAlteracao = Partial<Omit<Solicitacao, "id" | "createdAt" | "updatedAt">>;
+
+export function alterar(id: number, dados: DadosAlteracao): Solicitacao | undefined {
+    const atual = buscarUma(id);
+
+    if (!atual) {
+        return undefined;
+    }
+
+    const alterada: Solicitacao = {
+        ...atual,
+        ...dados,
+        updatedAt: new Date().toISOString()
+    };
+
+    atualizar(alterada);
+
+    return alterada;
 }
