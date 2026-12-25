@@ -1,4 +1,6 @@
 import express from "express";
+import { criarTabela } from "./database/schema";
+import { solicitacaoRotas } from "./rotas/solicitacaoRotas";
 
 export const app = express();
 
@@ -8,9 +10,10 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-import { criarTabela } from "./database/schema";
+
 
 criarTabela();
 
+app.use("/requests", solicitacaoRotas);
 
 app.use(express.static("public"));

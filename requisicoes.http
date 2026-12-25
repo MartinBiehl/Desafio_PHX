@@ -1,0 +1,21 @@
+### Criação válida: deve responder 201
+POST http://localhost:3000/requests
+Content-Type: application/json
+
+{
+  "title": "Acesso ao sistema",
+  "description": "Solicito acesso ao painel interno.",
+  "requester": "Ana Souza",
+  "priority": "medium"
+}
+
+### Título só com espaços: deve responder 400
+POST http://localhost:3000/requests
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "description": "Teste",
+  "requester": "Ana",
+  "priority": "medium"
+}
