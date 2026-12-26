@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARTIN BIEHL - Desafio PHX - TELA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Gerenciador de Solicitações</h1>
+            <h2>Desafio PHX - Martin Biehl</h2>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Bem vindo</h1>
+            <button type="button" id="nova">+ Nova</button>
+            <ul id="lista"></ul>
+        </section>        
+    </main>
+    
+    <aside>
+            <h2 id="titulo-formulario">Nova solicitação</h2>
+            <form id="formulario">
+                <label for="title">Título</label>
+                <input id="title" name="title" required>
+
+                <label for="description">Descrição</label>
+                <textarea id="description" name="description" required></textarea>
+
+                <label for="requester">Solicitante</label>
+                <input id="requester" name="requester" required>
+
+                <label for="priority">Prioridade</label>
+                <select id="priority" name="priority">
+                    <option value="low">Baixa</option>
+                    <option value="medium" selected>Média</option>
+                    <option value="high">high</option>
+                </select>
+
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="open">Aberta</option>
+                    <option value="in_progress">Em andamento</option>
+                    <option value="completed">Concluída</option>
+                </select>
+
+                <p id="mensagem" role="alert"></p>
+                <button type="submit">Salvar</button>
+                <button type="button" id="remover">Remover</button>
+            </form>
+        </aside>
+    <script type="module" src="tela.js"></script>
+
+</body>
+</html>
