@@ -52,9 +52,10 @@ export function buscarTodas(filtros: Filtros): Solicitacao[] {
     }
 
     if (filtros.search) {
-    condicoes.push("(title LIKE ? OR description LIKE ? OR requester LIKE ?)");
+    condicoes.push("(title LIKE ? OR description LIKE ? OR requester LIKE ? OR id = ?)");
     const texto = `%${filtros.search}%`;
-    valores.push(texto, texto, texto);
+    const id = filtros.search.replace("#", "");   // aceita "3" e "#3"
+    valores.push(texto, texto, texto, id);
 }
 
     const where = condicoes.length > 0 ? `WHERE ${condicoes.join(" AND ")}` : "";

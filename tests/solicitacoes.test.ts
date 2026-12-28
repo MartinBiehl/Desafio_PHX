@@ -54,6 +54,30 @@ describe("GET /requests", () => {
         expect(resposta.body).toHaveLength(1);
         expect(resposta.body[0].priority).toBe("high");
     })
+
+    it("busca pelo id, com ou sem #", async () => {
+        const criada = await request(app).post("/requests").send(valida);
+        await request(app).post("/requests").send(valida);
+        const id = criada.body.id;
+
+        for (const busca of [`${id}`, `#${id}`]) {
+            const resposta = await request(app).get("/requests").query({ search: busca });
+
+            expect(resposta.status).toBe(200);
+            expect(resposta.body).toHaveLength(1);
+            expect(resposta.body[0].id).toBe(id);
+        }
+    })
+
+    it("continua buscando por texto", async () => {
+        await request(app).post("/requests").send(valida);
+        await request(app).post("/requests").send({ ...valida, requester: "Martin" });
+
+        const resposta = await request(app).get("/requests?search=martin");
+
+        expect(resposta.body).toHaveLength(1);
+        expect(resposta.body[0].requester).toBe("Martin");
+    })
 })
 
 describe("id inexistente", () =>{

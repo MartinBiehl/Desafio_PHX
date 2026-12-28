@@ -19,6 +19,29 @@
         <section>
             <h1>Bem vindo</h1>
             <button type="button" id="nova">+ Nova</button>
+
+            <form id="filtros">
+                <input type="search" name="search" placeholder="Buscar por ID, título, descrição ou solicitante" aria-label="Buscar">
+
+                <select name="priority" aria-label="Filtrar por prioridade">
+                    <option value="">Todas as prioridades</option>
+                    <option value="low">Baixa</option>
+                    <option value="medium">Média</option>
+                    <option value="high">Alta</option>
+                </select>
+
+                <select name="status" aria-label="Filtrar por status">
+                    <option value="">Todos os status</option>
+                    <option value="open">Aberta</option>
+                    <option value="in_progress">Em andamento</option>
+                    <option value="completed">Concluída</option>
+                </select>
+
+                <button type="submit">Buscar</button>
+                <button type="button" id="limpar">Limpar</button>
+            </form>
+
+            <p id="mensagem-lista" role="status"></p>
             <ul id="lista"></ul>
         </section>        
     </main>
@@ -26,6 +49,9 @@
     <aside>
             <h2 id="titulo-formulario">Nova solicitação</h2>
             <form id="formulario">
+                <label for="campo-id">ID</label>
+                <input id="campo-id" placeholder="Gerado ao salvar" readonly>
+
                 <label for="title">Título</label>
                 <input id="title" name="title" required>
 
@@ -33,13 +59,14 @@
                 <textarea id="description" name="description" required></textarea>
 
                 <label for="requester">Solicitante</label>
-                <input id="requester" name="requester" required>
+                <input id="requester" name="requester" list="solicitantes" autocomplete="off" required>
+                <datalist id="solicitantes"></datalist>
 
                 <label for="priority">Prioridade</label>
                 <select id="priority" name="priority">
                     <option value="low">Baixa</option>
                     <option value="medium" selected>Média</option>
-                    <option value="alta">Alta</option>
+                    <option value="high">Alta</option>
                 </select>
 
                 <label for="status">Status</label>

@@ -55,3 +55,19 @@ form {
     flex-direction: column;
     gap: 8px;
 }
+
+#filtros {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+#filtros input {
+    flex: 1;
+    min-width: 200px;
+}
+
+#campo-id {
+    background-color: #dddddd;
+    cursor: not-allowed;
+}
