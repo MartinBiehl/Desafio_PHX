@@ -1,13 +1,13 @@
 // 1. ELEMENTOS DA PÁGINA
-const lista = document.getElementById("lista");       // o <ul>
+const lista = document.getElementById("lista");
 const formulario = document.getElementById("formulario");
-const titulo = document.getElementById("titulo-formulario");      // o <h2> do formulário
+const titulo = document.getElementById("titulo-formulario");
 const mensagem = document.getElementById("mensagem");
 const botaoNova = document.getElementById("nova");
 const botaoRemover = document.getElementById("remover");
 const campoId = document.getElementById("campo-id");
-const listaSolicitantes = document.getElementById("solicitantes");   // o <datalist>
-const filtros = document.getElementById("filtros");                  // o <form> da busca
+const listaSolicitantes = document.getElementById("solicitantes");
+const filtros = document.getElementById("filtros");
 const botaoLimpar = document.getElementById("limpar");
 const mensagemLista = document.getElementById("mensagem-lista");
 
@@ -16,16 +16,16 @@ let idSelecionado = null;
 
 // 3. FALAR COM A API
 async function chamarApi(caminho, opcoes) {
-    const resposta = await fetch("/requests" + caminho, opcoes); // rota base da API
+    const resposta = await fetch("/requests" + caminho, opcoes);
 
-    if (resposta.status === 204) {   // código do DELETE, que vem sem corpo
+    if (resposta.status === 204) {
         return null;
     }
 
-    const dados = await resposta.json();   // converte o corpo de JSON para objeto
+    const dados = await resposta.json();
 
     if (!resposta.ok) {
-        throw new Error(dados.erro);  // campo em que o back-end manda o erro
+        throw new Error(dados.erro);
     }
 
     return dados;
@@ -49,7 +49,7 @@ function montarFiltros() {
 async function carregarLista() {
     const solicitacoes = await chamarApi(montarFiltros());
 
-    lista.innerHTML = "";   // limpa a lista antes de redesenhar
+    lista.innerHTML = "";
     mensagemLista.textContent = solicitacoes.length === 0 ? "Nenhuma solicitação encontrada." : "";
 
     for (const solicitacao of solicitacoes) {
@@ -68,7 +68,7 @@ async function carregarLista() {
 // Preenche as sugestões do campo Solicitante com os nomes já cadastrados
 async function carregarSolicitantes() {
     const solicitacoes = await chamarApi("");   // sem filtros, para pegar todos os nomes
-    const nomes = new Set(solicitacoes.map((solicitacao) => solicitacao.requester.trim()));   // Set não repete valores
+    const nomes = new Set(solicitacoes.map((solicitacao) => solicitacao.requester.trim()));
 
     listaSolicitantes.innerHTML = "";
 
@@ -91,15 +91,15 @@ async function atualizarTela() {
 
 // 5. MODOS DO FORMULÁRIO
 function abrirNova() {
-    idSelecionado = null;              // null = criando
-    formulario.reset();                // limpa os campos
+    idSelecionado = null;
+    formulario.reset();
     titulo.textContent = "Nova solicitação";
-    mensagem.textContent = "";         // apaga erro antigo
-    botaoRemover.hidden = true;        // não há o que remover ainda
+    mensagem.textContent = "";
+    botaoRemover.hidden = true;
 }
 
 function abrirEdicao(solicitacao) {
-    idSelecionado = solicitacao.id;    // guarda qual está sendo editada
+    idSelecionado = solicitacao.id;
     campoId.value = solicitacao.id;    // só mostra; o campo é readonly
     formulario.elements.title.value = solicitacao.title;
     formulario.elements.description.value = solicitacao.description;
@@ -108,12 +108,12 @@ function abrirEdicao(solicitacao) {
     formulario.elements.status.value = solicitacao.status;
     titulo.textContent = "Editar solicitação";
     mensagem.textContent = "";
-    botaoRemover.hidden = false;       // agora existe algo para remover
+    botaoRemover.hidden = false;
 }
 
 // 6. SALVAR (criar ou editar)
 async function salvar(evento) {
-    evento.preventDefault();   // impede o navegador de recarregar a página
+    evento.preventDefault();
 
     const dados = Object.fromEntries(new FormData(formulario));
     const editando = idSelecionado !== null;
@@ -122,11 +122,11 @@ async function salvar(evento) {
         await chamarApi(editando ? "/" + idSelecionado : "", {
             method: editando ? "PATCH" : "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(dados),   // objeto -> texto JSON
+            body: JSON.stringify(dados),
         });
 
         abrirNova();
-        await atualizarTela();   // atualiza a lista e os nomes na tela
+        await atualizarTela();
     } catch (erro) {
         mensagem.textContent = erro.message;
     }
@@ -147,7 +147,7 @@ async function remover() {
 
 // 8. BUSCAR E LIMPAR FILTROS
 function buscar(evento) {
-    evento.preventDefault();   // impede o navegador de recarregar a página
+    evento.preventDefault();
     atualizarTela();
 }
 
@@ -159,7 +159,7 @@ function limparFiltros() {
 // 9. LIGAR OS EVENTOS E INICIAR
 formulario.addEventListener("submit", salvar);
 botaoNova.addEventListener("click", abrirNova);
-botaoRemover.addEventListener("click", remover);   // sem parênteses: por quê?
+botaoRemover.addEventListener("click", remover);
 filtros.addEventListener("submit", buscar);
 botaoLimpar.addEventListener("click", limparFiltros);
 
